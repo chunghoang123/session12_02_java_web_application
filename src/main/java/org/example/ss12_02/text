@@ -1,0 +1,9 @@
+Phần 1 - Phân tích: Tại sao không cần ghi rõ số phiên bản (version)?
+
+Trong Spring Boot, khi thêm các thư viện thuộc hệ sinh thái (như spring-boot-starter-web, spring-boot-starter-validation), chúng ta không cần khai báo version vì cơ chế Spring Boot BOM (Bill of Materials).
+
+
+
+BOM là gì? Nó là một tệp định nghĩa danh sách các thư viện đi kèm với phiên bản đã được kiểm chứng là tương thích hoàn hảo với nhau.
+
+Cơ chế hoạt động: Khi bạn khai báo id 'org.springframework.boot' version '3.x.x', dự án của bạn đã tự động kế thừa BOM của bản Spring Boot đó. Gradle sẽ tự động đối chiếu và áp dụng đúng phiên bản cho các starter mà không cần bạn phải đoán hay lo ngại xung đột (ví dụ: phiên bản Web có thể cần phiên bản Jackson cụ thể, và BOM đã xử lý việc đó giúp bạn).
